@@ -102,7 +102,7 @@ cache. Don't copy version tags from older workflows or from memory.
 
 ## Notes
 
-- ty is in beta — may produce false positives. Prefer `# ty: ignore[rule]` over blanket suppression.
+- ty (1.x) can still produce false positives. Prefer `# ty: ignore[rule]` over blanket suppression.
 - The commit hook auto-fixes and restages files. Only blocks on unfixable issues.
 - gerenuk diffs the **working tree** against `origin/main`, so unstaged edits count, and
   any commit touching `pyproject.toml` or `uv.lock` runs the full suite. `--base HEAD`
