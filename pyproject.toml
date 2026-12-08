@@ -2,7 +2,7 @@
 name = "python-template"
 version = "0.1.0"
 description = "A Python project template"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 
 [build-system]
 requires = ["hatchling"]
@@ -34,13 +34,23 @@ dev = [
 
 [tool.ruff]
 line-length = 88
-target-version = "py311"
+target-version = "py313"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B", "S", "SIM", "C4", "DTZ", "T20", "PTH", "ERA", "PL", "TRY", "RUF"]
+select = ["ALL"]
+ignore = [
+    # conflict with the formatter (ruff docs: "conflicting lint rules")
+    "COM812",
+    "ISC001",
+    # pydocstyle pairs that contradict each other; keep D211 + D212
+    "D203",
+    "D213",
+    # per-file copyright headers
+    "CPY001",
+]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S105", "S106", "PLR2004"]
+"tests/**" = ["S101", "S105", "S106", "PLR2004", "D", "ANN201"]
 
 [tool.ruff.format]
 

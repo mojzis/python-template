@@ -2,7 +2,7 @@
 
 ## Commands
 
-- `uv run poe check` — runs `madoqua check`: the commit hook's checks on the whole repo (ruff incl. `S` security rules, ty, biston, zorilla), plus the full test suite and a non-blocking vulns scan. Configured in `[tool.madoqua]` (`full_cmd`, `when`)
+- `uv run poe check` — runs `madoqua check`: the commit hook's checks on the whole repo (ruff with `select = ["ALL"]`, ty, biston, zorilla), plus the full test suite and a non-blocking vulns scan. Configured in `[tool.madoqua]` (`full_cmd`, `when`)
 - `uv run poe fix` — auto-format and fix lint issues
 - `uv run poe test` — run tests only
 - `uv run poe check-all` — run all checks including dead-code, single-use abstractions (dermestes) and unused-deps
@@ -11,7 +11,7 @@
 
 uv, ruff (lint/format), ty (type check), pytest, poethepoet (task runner)
 
-Package lives in `python_template/` (no `src/`).
+Python 3.13 (`.python-version`, `requires-python = ">=3.13"`). Package lives in `python_template/` (no `src/`).
 
 ## Standards
 
@@ -102,7 +102,7 @@ cache. Don't copy version tags from older workflows or from memory.
 
 ## Notes
 
-- ty is in beta — may produce false positives. Prefer `# ty: ignore[rule]` over blanket suppression.
+- ty (1.x) can still produce false positives. Prefer `# ty: ignore[rule]` over blanket suppression.
 - The commit hook auto-fixes and restages files. Only blocks on unfixable issues.
 - gerenuk diffs the **working tree** against `origin/main`, so unstaged edits count, and
   any commit touching `pyproject.toml` or `uv.lock` runs the full suite. `--base HEAD`
